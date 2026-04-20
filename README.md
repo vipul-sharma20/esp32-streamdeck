@@ -3,16 +3,19 @@
 A DIY Stream Deck, approximately $40 in parts. Runs on the
 [Elecrow CrowPanel 7" ESP32-S3](https://www.elecrow.com/esp32-display-7-inch-hmi-display-rgb-tft-lcd-touch-screen-support-lvgl.html).
 
-This repo is the firmware. A 3×3 tile grid dispatches actions to a companion
-server over WiFi/HTTP. Optional second layer renders today's daily-notes file
-in near-real-time.
+This repo is the firmware, the C++ code that runs on the display module. It draws
+a 3×3 tile grid in LVGL, reads GT911 touch, and POSTs `{"key": "<id>"}` over
+WiFi to a companion HTTP server
+([vipul-sharma20/esp32-streamdeck-server](https://github.com/vipul-sharma20/esp32-streamdeck-server))
+which runs the mapped shell command. An optional second tab renders today's
+daily-notes markdown and refreshes when you save in your editor.
 
 <p align="center"><b>Deck layer — 3×3 action grid</b></p>
 <p align="center">
   <img src="https://github.com/user-attachments/assets/aaeac9ae-762c-4b40-b068-8ef3812dcb21" alt="Stream Deck grid" />
 </p>
 
-<p align="center"><b>Notes layer — today's markdown diary</b></p>
+<p align="center"><b>Notes layer (opt-in feature, see doc for more details)</b></p>
 <p align="center">
   <img src="https://github.com/user-attachments/assets/39339d9f-6d4a-405f-b287-f0a2837add4f" alt="Notes view" />
 </p>
