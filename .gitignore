@@ -1,0 +1,5 @@
+.pio/
+.vscode/
+tasks/
+.DS_Store
+include/secrets.h
